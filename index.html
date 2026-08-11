@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>ITECH CENTER — Tableau de bord Marketing Digital</title>
+<style>
+  :root{
+    --brown-deep:#7B3010;
+    --brown-warm:#8B4513;
+    --gold:#C8941A;
+    --cream:#FEFAF5;
+    --cream-2:#F5EDE0;
+    --ink:#2A1810;
+    --ink-soft:#6B5647;
+    --line:#E8DCC8;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+    background:var(--cream);
+    color:var(--ink);
+    line-height:1.5;
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:0 32px;}
+
+  /* HEADER */
+  header{
+    background:linear-gradient(120deg,var(--brown-deep) 0%,var(--brown-warm) 100%);
+    color:var(--cream);
+    padding:40px 0 34px;
+  }
+  header .wrap{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:18px;}
+  .brand{display:flex;align-items:center;gap:12px;}
+  .brand .mark{
+    width:40px;height:40px;border-radius:9px;
+    background:var(--gold);
+    display:flex;align-items:center;justify-content:center;
+    font-weight:800;color:var(--brown-deep);font-size:18px;
+  }
+  .brand h1{font-size:15px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:var(--cream-2);}
+  header h2{font-size:30px;font-weight:800;margin-top:4px;letter-spacing:-0.01em;}
+  header .meta{font-size:13.5px;color:#E9D9C3;text-align:right;}
+  header .meta strong{color:var(--gold);}
+
+  /* NAV STRIP */
+  .navstrip{background:var(--brown-deep);border-top:1px solid rgba(255,255,255,.12);}
+  .navstrip .wrap{display:flex;gap:26px;padding:10px 32px;font-size:13px;}
+  .navstrip a{color:#EEDFC9;text-decoration:none;opacity:.85;}
+  .navstrip a:hover{opacity:1;text-decoration:underline;}
+
+  main{padding:44px 0 70px;}
+  section{margin-bottom:56px;}
+  h3.section-title{
+    font-size:12px;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--gold);font-weight:700;margin-bottom:6px;
+  }
+  h2.section-head{font-size:23px;font-weight:800;color:var(--brown-deep);margin-bottom:22px;}
+  p.lede{color:var(--ink-soft);font-size:14.5px;max-width:760px;margin-top:-14px;margin-bottom:22px;}
+
+  /* KPI CARDS */
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+  .kpi{
+    background:#fff;border:1px solid var(--line);border-radius:14px;
+    padding:22px 20px;position:relative;overflow:hidden;
+  }
+  .kpi::before{
+    content:"";position:absolute;top:0;left:0;width:4px;height:100%;
+    background:var(--gold);
+  }
+  .kpi .label{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-soft);font-weight:600;}
+  .kpi .value{font-size:32px;font-weight:800;color:var(--brown-deep);margin:6px 0 4px;letter-spacing:-0.01em;}
+  .kpi .sub{font-size:12.5px;color:var(--ink-soft);}
+  .kpi .sub b{color:#3E7D3E;}
+
+  /* CHART */
+  .chart-card{
+    background:#fff;border:1px solid var(--line);border-radius:16px;
+    padding:28px 30px 20px;
+  }
+  .chart-top{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:14px;margin-bottom:6px;}
+  .legend{display:flex;gap:18px;font-size:12.5px;}
+  .legend span{display:inline-flex;align-items:center;gap:6px;color:var(--ink-soft);}
+  .dot{width:10px;height:10px;border-radius:50%;display:inline-block;}
+  .dot.fb{background:var(--brown-warm);}
+  .dot.li{background:var(--gold);}
+  .dot.bench{background:transparent;border:2px dashed #999;border-radius:0;width:14px;height:0;}
+
+  svg text{font-family:'Inter',system-ui,sans-serif;}
+  .axis-label{font-size:11px;fill:var(--ink-soft);}
+  .val-label{font-size:12px;font-weight:700;}
+  .callout{
+    margin-top:14px;background:var(--cream-2);border-radius:10px;
+    padding:12px 16px;font-size:13px;color:var(--ink);border-left:3px solid var(--gold);
+  }
+
+  /* POSTS */
+  .posts-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+  .platform-col h4{
+    font-size:14px;font-weight:800;color:var(--brown-deep);margin-bottom:12px;
+    display:flex;align-items:center;gap:8px;
+  }
+  .platform-col h4 .badge{
+    font-size:10px;padding:2px 8px;border-radius:20px;background:var(--brown-deep);color:var(--cream);letter-spacing:.05em;
+  }
+  .post{
+    background:#fff;border:1px solid var(--line);border-radius:12px;
+    padding:14px 16px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:14px;
+  }
+  .post .name{font-size:13.5px;font-weight:600;color:var(--ink);}
+  .post .month{font-size:11px;color:var(--ink-soft);}
+  .post .rate{font-size:18px;font-weight:800;color:var(--gold);white-space:nowrap;}
+  .post.top1{border:1.5px solid var(--gold);background:#FFFBF2;}
+
+  /* TIMELINE */
+  .timeline{position:relative;padding-left:26px;}
+  .timeline::before{content:"";position:absolute;left:6px;top:4px;bottom:4px;width:2px;background:var(--line);}
+  .tl-item{position:relative;padding-bottom:26px;}
+  .tl-item::before{
+    content:"";position:absolute;left:-26px;top:3px;width:12px;height:12px;border-radius:50%;
+    background:var(--gold);border:3px solid var(--cream);box-shadow:0 0 0 1.5px var(--gold);
+  }
+  .tl-item .tl-date{font-size:11px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.05em;font-weight:700;}
+  .tl-item .tl-title{font-size:15px;font-weight:800;color:var(--brown-deep);margin:2px 0 4px;}
+  .tl-item .tl-desc{font-size:13.5px;color:var(--ink-soft);max-width:640px;}
+
+  footer{background:var(--brown-deep);color:#E9D9C3;padding:26px 0;font-size:12px;}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;}
+
+  @media (max-width:820px){
+    .kpis{grid-template-columns:repeat(2,1fr);}
+    .posts-grid{grid-template-columns:1fr;}
+    header .wrap{flex-direction:column;align-items:flex-start;}
+    header .meta{text-align:left;}
+  }
+  @media print{
+    .navstrip{display:none;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div>
+      <div class="brand">
+        <div class="mark">IC</div>
+        <h1>ITECH CENTER · Pôle Business</h1>
+      </div>
+      <h2>Tableau de bord Marketing Digital</h2>
+    </div>
+    <div class="meta">
+      Stage — 27 janvier au 26 avril 2026<br>
+      Préparé par <strong>Farida</strong> — Assistante Marketing Digital, Community Manager, Cheffe de projet
+    </div>
+  </div>
+</header>
+<div class="navstrip">
+  <div class="wrap">
+    <a href="#kpis">Indicateurs clés</a>
+    <a href="#evolution">Évolution</a>
+    <a href="#posts">Meilleures publications</a>
+    <a href="#timeline">Temps forts</a>
+    <a href="#benchmark">Face au benchmark international</a>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <section id="kpis">
+    <h3 class="section-title">Vue d'ensemble</h3>
+    <h2 class="section-head">Trois mois de pilotage marketing, en chiffres</h2>
+    <div class="kpis">
+      <div class="kpi">
+        <div class="label">Taux d'engagement LinkedIn</div>
+        <div class="value">21,25 %</div>
+        <div class="sub">avril 2026 — contre <b>11,35 %</b> en février (avant structuration)</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Taux d'engagement Facebook</div>
+        <div class="value">10,72 %</div>
+        <div class="sub">avril 2026 — <b>×2,2</b> par rapport à la moyenne d'avant-stage (4,77 %)</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Nouveaux abonnés générés</div>
+        <div class="value">119</div>
+        <div class="sub">57 sur Facebook, <b>62</b> sur LinkedIn, sur la période analysée</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Publication la plus virale</div>
+        <div class="value">118,7 %</div>
+        <div class="sub">« Rupture collective » — taux d'engagement LinkedIn, 13 mars</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="evolution">
+    <h3 class="section-title">Trajectoire</h3>
+    <h2 class="section-head">Évolution du taux d'engagement — avant / pendant le stage</h2>
+    <div class="chart-card">
+      <div class="chart-top">
+        <div class="legend">
+          <span><i class="dot fb"></i>Facebook</span>
+          <span><i class="dot li"></i>LinkedIn</span>
+          <span><i class="dot bench"></i>Benchmark B2B mondial LinkedIn (2 à 3,5 %)</span>
+        </div>
+      </div>
+      <svg id="trendChart" viewBox="0 0 1000 340" style="width:100%;height:auto;"></svg>
+      <div class="callout">
+        Sur LinkedIn, réseau prioritaire pour une entreprise B2B, ITECH CENTER dépasse déjà en mars le haut de la fourchette internationale (2 à 3,5 % — Hootsuite, 2026) et progresse encore de +4 points en avril, porté par la couverture de GITEX et de l'IGF Niger.
+      </div>
+    </div>
+  </section>
+
+  <section id="posts">
+    <h3 class="section-title">Palmarès</h3>
+    <h2 class="section-head">Les publications qui ont le mieux performé</h2>
+    <div class="posts-grid">
+      <div class="platform-col">
+        <h4>Facebook <span class="badge">taux d'engagement</span></h4>
+        <div class="post top1">
+          <div><div class="name">Événement Tunis</div><div class="month">avril 2026</div></div>
+          <div class="rate">41,4 %</div>
+        </div>
+        <div class="post">
+          <div><div class="name">IGF Niger — Jour 2</div><div class="month">avril 2026</div></div>
+          <div class="rate">13,9 %</div>
+        </div>
+        <div class="post">
+          <div><div class="name">GITEX</div><div class="month">avril 2026</div></div>
+          <div class="rate">13,3 %</div>
+        </div>
+        <div class="post">
+          <div><div class="name">IGF Niger — Jour 3</div><div class="month">avril 2026</div></div>
+          <div class="rate">12,3 %</div>
+        </div>
+        <div class="post">
+          <div><div class="name">Rupture collective</div><div class="month">mars 2026</div></div>
+          <div class="rate">11,2 %</div>
+        </div>
+      </div>
+      <div class="platform-col">
+        <h4>LinkedIn <span class="badge">taux d'engagement</span></h4>
+        <div class="post top1">
+          <div><div class="name">Rupture collective</div><div class="month">mars 2026</div></div>
+          <div class="rate">118,7 %</div>
+        </div>
+        <div class="post">
+          <div><div class="name">GITEX (suite)</div><div class="month">avril 2026</div></div>
+          <div class="rate">51,5 %</div>
+        </div>
+        <div class="post">
+          <div><div class="name">IGF Niger — Jour 3</div><div class="month">avril 2026</div></div>
+          <div class="rate">47,7 %</div>
+        </div>
+        <div class="post">
+          <div><div class="name">IGF Niger — Jour 2</div><div class="month">avril 2026</div></div>
+          <div class="rate">37,3 %</div>
+        </div>
+        <div class="post">
+          <div><div class="name">Lancement GITEX</div><div class="month">avril 2026</div></div>
+          <div class="rate">36,3 %</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="timeline">
+    <h3 class="section-title">Récit</h3>
+    <h2 class="section-head">Les quatre temps forts du stage</h2>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-date">13 mars 2026</div>
+        <div class="tl-title">« Rupture collective » — le déclic du contenu humain</div>
+        <div class="tl-desc">4 224 vues Facebook et un engagement LinkedIn de 118,7 % : la publication la plus performante du stage confirme qu'un contenu de vie d'entreprise surperforme largement les contenus institutionnels classiques.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">6 – 9 avril 2026</div>
+        <div class="tl-title">Couverture du GITEX</div>
+        <div class="tl-desc">Pic de portée du stage : 4 152 vues sur le lancement, puis un engagement LinkedIn de 51,5 % le 9 avril — plus d'un visiteur sur deux a interagi avec la publication.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">2 avril 2026</div>
+        <div class="tl-title">Événement Tunis — record absolu Facebook</div>
+        <div class="tl-desc">41,4 % de taux d'engagement, le record du stage sur Facebook, malgré une portée modérée : preuve que les déplacements à l'international génèrent une forte adhésion de la communauté.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">22 – 25 avril 2026</div>
+        <div class="tl-title">Couverture en direct de l'IGF Niger 2026</div>
+        <div class="tl-desc">Trois jours de couverture éditoriale en qualité de cheffe de projet : montée en puissance continue, jusqu'à 47,7 % d'engagement LinkedIn et 17 nouveaux abonnés en une seule journée (23 avril).</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="benchmark">
+    <h3 class="section-title">Mise en perspective</h3>
+    <h2 class="section-head">ITECH CENTER face aux standards internationaux</h2>
+    <div class="chart-card">
+      <svg id="benchChart" viewBox="0 0 1000 220" style="width:100%;height:auto;"></svg>
+      <div class="callout">
+        Le taux d'engagement LinkedIn moyen d'un compte B2B se situe entre 2 et 3,5 % à l'échelle mondiale (Hootsuite, Social Media Benchmarks 2026). En avril, ITECH CENTER affiche 21,25 % — plus de six fois cette référence — confirmant la pertinence de la priorité donnée à LinkedIn au chapitre 3.2 du rapport.
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Source : suivi mensuel des statistiques Facebook &amp; LinkedIn, ITECH CENTER (janvier–avril 2026)</span>
+    <span>Rapport de stage — Farida (Fifi), Licence Professionnelle Gestion Commerciale et Marketing, IAT, 2026</span>
+  </div>
+</footer>
+
+<script>
+// ---------- DATA ----------
+const periods = ['Avant le stage (moy. août–fév)','Mars 2026','Avril 2026'];
+const fb = [4.77, 5.64, 10.72];
+const li = [11.35, 17.24, 21.25];
+const benchLow = 2, benchHigh = 3.5;
+
+// ---------- TREND CHART (line) ----------
+(function(){
+  const svg = document.getElementById('trendChart');
+  const W=1000,H=340, padL=48, padR=30, padT=24, padB=48;
+  const plotW = W-padL-padR, plotH = H-padT-padB;
+  const maxY = 24;
+  const x = i => padL + (plotW/(periods.length-1))*i;
+  const y = v => padT + plotH - (v/maxY)*plotH;
+
+  let s = '';
+  // gridlines
+  for(let g=0; g<=6; g++){
+    const val = g*4;
+    const yy = y(val);
+    s += `<line x1="${padL}" y1="${yy}" x2="${W-padR}" y2="${yy}" stroke="#EFE6D6" stroke-width="1"/>`;
+    s += `<text x="${padL-10}" y="${yy+4}" text-anchor="end" class="axis-label">${val}%</text>`;
+  }
+  // benchmark band
+  const ybTop = y(benchHigh), ybBot = y(benchLow);
+  s += `<rect x="${padL}" y="${ybTop}" width="${plotW}" height="${ybBot-ybTop}" fill="#C8941A" opacity="0.10"/>`;
+  s += `<line x1="${padL}" y1="${y((benchLow+benchHigh)/2)}" x2="${W-padR}" y2="${y((benchLow+benchHigh)/2)}" stroke="#999" stroke-width="1.5" stroke-dasharray="5,4"/>`;
+
+  // axis labels (x)
+  periods.forEach((p,i)=>{
+    s += `<text x="${x(i)}" y="${H-16}" text-anchor="middle" class="axis-label">${p}</text>`;
+  });
+
+  function linePath(data, color){
+    let d = data.map((v,i)=> (i===0?'M':'L') + x(i) + ' ' + y(v)).join(' ');
+    let path = `<path d="${d}" fill="none" stroke="${color}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>`;
+    let dots = data.map((v,i)=>`<circle cx="${x(i)}" cy="${y(v)}" r="5.5" fill="${color}" stroke="#fff" stroke-width="2"/>
+      <text x="${x(i)}" y="${y(v)-14}" text-anchor="middle" class="val-label" fill="${color}">${v.toFixed(2).replace('.',',')}%</text>`).join('');
+    return path + dots;
+  }
+  s += linePath(fb, '#8B4513');
+  s += linePath(li, '#C8941A');
+
+  svg.innerHTML = s;
+})();
+
+// ---------- BENCHMARK CHART (bar) ----------
+(function(){
+  const svg = document.getElementById('benchChart');
+  const W=1000,H=220, padL=190, padR=40, padT=20, padB=30;
+  const plotW = W-padL-padR, plotH = H-padT-padB;
+  const data = [
+    {label:'Benchmark B2B mondial LinkedIn (Hootsuite, 2026)', v:3.5, color:'#C9BFA9'},
+    {label:'ITECH CENTER — LinkedIn, février 2026', v:11.35, color:'#8B4513'},
+    {label:'ITECH CENTER — LinkedIn, mars 2026', v:17.24, color:'#8B4513'},
+    {label:'ITECH CENTER — LinkedIn, avril 2026', v:21.25, color:'#C8941A'},
+  ];
+  const maxY = 24;
+  const barH = plotH/data.length - 14;
+  let s='';
+  data.forEach((d,i)=>{
+    const yy = padT + i*(plotH/data.length) + 7;
+    const w = (d.v/maxY)*plotW;
+    s += `<text x="${padL-12}" y="${yy+barH/2+4}" text-anchor="end" class="axis-label" font-weight="${i===3?700:400}">${d.label}</text>`;
+    s += `<rect x="${padL}" y="${yy}" width="${plotW}" height="${barH}" fill="#F5EDE0" rx="4"/>`;
+    s += `<rect x="${padL}" y="${yy}" width="${w}" height="${barH}" fill="${d.color}" rx="4"/>`;
+    s += `<text x="${padL+w+10}" y="${yy+barH/2+4}" class="val-label" fill="${d.color==='#C9BFA9'?'#8a8070':d.color}">${d.v.toFixed(2).replace('.',',')}%</text>`;
+  });
+  svg.innerHTML = s;
+})();
+</script>
+
+</body>
+</html>
